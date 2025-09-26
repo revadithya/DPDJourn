@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Your cart</h2>
+{% if items %}
+  <div class="card p-3 mb-3">
+    {% for it in items %}
+      <div class="d-flex justify-content-between pb-2 border-bottom">
+        <div><strong>{{ it.product['name'] }}</strong> <div class="text-muted small">{{ it.product['sku'] }}</div></div>
+        <div>{{ it.qty }} × ₹{{ '%.2f'|format(it.product['price']) }}</div>
+      </div>
+    {% endfor %}
+    <div class="d-flex justify-content-between mt-3"><strong>Total</strong><strong>₹{{ '%.2f'|format(total) }}</strong></div>
+  </div>
+  <a class="btn btn-success" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+{% else %}
+  <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

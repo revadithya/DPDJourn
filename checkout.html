@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Checkout</h2>
+<div class="row">
+  <div class="col-md-7">
+    <div class="card p-3 mb-3">
+      <h5>Shipping address</h5>
+      <form method="post">
+        <div class="mb-2"><label class="form-label">Full name</label><input class="form-control" name="name" required></div>
+        <div class="mb-2"><label class="form-label">Address line</label><input class="form-control" name="address_line" required></div>
+        <div class="row">
+          <div class="col"><input class="form-control" name="city" placeholder="City" required></div>
+          <div class="col"><input class="form-control" name="state" placeholder="State/Province"></div>
+        </div>
+        <div class="row mt-2">
+          <div class="col"><input class="form-control" name="postal_code" placeholder="Postal code" required></div>
+          <div class="col"><input class="form-control" name="country" placeholder="Country" required></div>
+        </div>
+        <button class="btn btn-primary mt-3">Place order</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <h5>Order summary</h5>
+    <div class="card p-3">
+      {% for it in items %}
+        <div class="d-flex justify-content-between">
+          <div>{{ it.product['name'] }} × {{ it.qty }}</div>
+          <div>₹{{ '%.2f'|format(it.subtotal) }}</div>
+        </div>
+      {% endfor %}
+      <hr/>
+      <div class="d-flex justify-content-between"><strong>Total</strong><strong>₹{{ '%.2f'|format(total) }}</strong></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

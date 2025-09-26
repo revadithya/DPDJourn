@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Reviews</h2>
+<div class="row">
+  <div class="col-md-8">
+    {% for r in reviews %}
+      <div class="review-card">
+        <div class="d-flex justify-content-between">
+          <div><strong>{{ r['author'] }}</strong> <small class="text-muted">— {{ r['title'] }}</small></div>
+          <div><span class="badge bg-success">{{ r['rating'] }}★</span></div>
+        </div>
+        <p class="mb-0">{{ r['content'] }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Leave a review (educational)</h5>
+      <p class="small text-muted">This demo does not support public review submission.</p>
+      <a href="{{ url_for('about') }}" class="btn btn-outline-secondary btn-sm">Learn more</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
